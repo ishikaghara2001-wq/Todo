@@ -6,7 +6,6 @@ import cors from "cors";
 import todoRoute from "./routes/todo.route.js";
 import DbConnection from "./dbConnect/dbConnect.js";
 
-
 dotenv.config({
   path: "./.env",
 });
@@ -14,20 +13,21 @@ dotenv.config({
 const app = express();
 
 app.use(express.json());
-
 app.use(express.urlencoded({ extended: true }));
 
+// Automatically removes any trailing slash from FRONTEND_BASE_URL
+const allowedOrigin = process.env.FRONTEND_BASE_URL?.replace(/\/$/, "");
+
 app.use(cors({
-  origin: process.env.FRONTEND_BASE_URL,
-  methods: ["POST" , "DELETE" , "PUT" , "PATCH" , "GET"],
+  origin: allowedOrigin,
+  methods: ["POST", "DELETE", "PUT", "PATCH", "GET"],
 }));
 
-
-const port = process.env.PORT;
+const port = process.env.PORT || 4000;
 
 app.use("/api/v1/todo", todoRoute);
 
 DbConnection();
-app.listen(port,()=>{
+app.listen(port, () => {
   console.log(`Server is running on port number ${port}`);
-})
+});
