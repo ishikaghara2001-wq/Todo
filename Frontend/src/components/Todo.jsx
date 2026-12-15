@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 
-const API_URL = "https://todo-1-7r84.onrender.com/api/v1/todo";";
+const API_URL = "https://todo-1-7r84.onrender.com/api/v1/todo";
 
 const Todo = () => {
   const [todos, setTodos] = useState([]);
